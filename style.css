@@ -1,3 +1,4 @@
+/* ===== Root Variables ===== */
 :root {
   --bg: #0b0f17;
   --panel: #111726;
@@ -10,6 +11,10 @@
   --danger: #ef4444;
   --shadow: 0 10px 30px rgba(0, 0, 0, .35);
   --radius: 18px;
+
+  --input-bg: #0f1524;
+  --input-text: #e6ecff;
+  --border-color: rgba(255, 255, 255, .15);
 }
 
 [data-theme="light"] {
@@ -21,6 +26,10 @@
   --accent-2: #7c3aed;
   --card: #ffffff;
   --shadow: 0 10px 25px rgba(0, 0, 0, .08);
+
+  --input-bg: #ffffff;
+  --input-text: #0d1222;
+  --border-color: rgba(0, 0, 0, .12);
 }
 
 * {
@@ -93,6 +102,19 @@ nav a {
   opacity: .85;
 }
 
+/* Fix visited link color */
+a,
+a:visited,
+a:active {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a:hover {
+  color: var(--accent-2);
+}
+
 .nav-links {
   display: flex;
   gap: 18px;
@@ -108,7 +130,8 @@ button.btn {
   border-radius: 999px;
   border: 1px solid transparent;
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #fff;
+  color: #fff !important;
+  /* Force white text */
   font-weight: 700;
   box-shadow: var(--shadow);
   transition: transform .15s ease, box-shadow .2s ease, filter .3s ease;
@@ -465,6 +488,17 @@ section {
 .iconbtn:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow);
+}
+
+/* Contact form inputs */
+input,
+textarea {
+  background-color: var(--input-bg);
+  color: var(--input-text);
+  border: 1px solid var(--border-color);
+  padding: 12px;
+  border-radius: 10px;
+  font: inherit;
 }
 
 footer {
